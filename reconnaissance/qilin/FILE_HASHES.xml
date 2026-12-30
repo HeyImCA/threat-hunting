@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!-- All of these IoC's have something to with threat-group Qilin --> 
+<root> 
+    <hashes> 
+        <message>These hashes contain malicious software please do not go look to download these files!</message> 
+        <sample id="1">
+        <sample_hash_type>SHA-256</sample_hash_type> 
+        <sha256>308e0730ba78e5a865c09a3dba7c89c0322726023d896b92053dc045a9dc7834</sha256>
+        <threat_categories>!WORM, !DOWNLOADER, !TROJAN</threat_categories>
+        <family_labels>!FRAGTOR, !BLIHAN, !MSPOSER.</family_labels> 
+        <mitre_signatures> 
+            <privilege_escalation> 
+                <T_ID>TA0004</T_ID> 
+                <sub_techniques> 
+                <T1055>Process Injection</T1055> 
+            </sub_techniques> 
+        </privilege_escalation>
+        <stealth>
+            <T_ID>TA0005</T_ID>
+            <sub_techniques> 
+            <T1027>Obfuscated Files or Information #T1027.002 Software-Packing</T1027> 
+            <T1036>Masquerading</T1036> 
+            <T1055>Process Injection</T1055> 
+        </sub_techniques>
+        </stealth> 
+        <discovery>
+            <T_ID>TA0007</T_ID> 
+            <sub_techniques> 
+            <T1082>System Information Discovery</T1082>
+        </sub_techniques> 
+        </discovery>
+        <command_and_control>
+            <T_ID>TA0011</T_ID> 
+            <sub_techniques> 
+            <T1071>Application Layer Protocol</T1071> 
+        </sub_techniques> 
+        </command_and_control> 
+        <defense_impairment>
+            <T_ID>TA0112</T_ID> 
+            <sub_techniques> 
+            <T1553>Subvert Trust Controls #T1553.002 Code-Signing</T1553> 
+        </sub_techniques>
+        </defense_impairment> 
+        <behavior_classification classification="!OBFUSCATED" reason="PACKED_WITH_MPRESS"></behavior_classification> 
+        </mitre_signatures>
+        <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/308e0730ba78e5a865c09a3dba7c89c0322726023d896b92053dc045a9dc7834/behavior"></info_source>
+        </sample>
+        <sample id="2"> 
+        <sample_hash_type>SHA-256</sample_hash_type> 
+        <sha256>a5de30d8efc590efda18feb7e0ee5116cdd77c07714f6b9dea6ef3e97c2af831</sha256> 
+        <threat_categories>!TROJAN, !DROPPER, !DOWNLOADER</threat_categories> 
+        <family_labels>!DAWS, !ZUSY, !BLIHAN</family_labels> 
+        <mitre_signatures> 
+            <stealth> 
+                <T_ID>TA0005</T_ID> 
+                <sub_techniques> 
+                <T1027>Obfuscated Files or Information #T1027.002 Software-Packing</T1027> 
+            </sub_techniques> 
+            </stealth> 
+            <behavior_classification classification="!OBFUSCATED" reason="PACKED_WITH_MPRESS"></behavior_classification>  
+            </mitre_signatures>
+            <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/a5de30d8efc590efda18feb7e0ee5116cdd77c07714f6b9dea6ef3e97c2af831/behavior">
+            </info_source>
+        </sample> 
+        <sample id="3"> 
+        <sample_hash_type>SHA-256</sample_hash_type> 
+        <sha256>abc5921a6fe5e4951dd139edb90c8be057f880b35823fdd6260742ea8bd1a67f</sha256> 
+        <threat_categories>!TROJAN, !DROPPER, !DOWNLOADER</threat_categories> 
+        <family_labels>!ZUSY, !BLIHAN, !MSPOSER</family_labels>
+        <mitre_signatures> 
+            <stealth>
+                <T_ID>TA0005</T_ID> 
+                <sub_techniques> 
+                <T1027>Obfuscated Files or Information #T1027.002 Software-Packing</T1027> 
+                <T1036>Masquerading</T1036> 
+            </sub_techniques> 
+            </stealth>
+            <command_and_control> 
+                <T_ID>TA0011</T_ID> 
+                <sub_techniques> 
+                <T1071>Application Layer Protocol</T1071> 
+            </sub_techniques>
+            </command_and_control>
+            <defense_impairment>
+                <T_ID>TA0112</T_ID> 
+                <sub_techniques> 
+                <T1553>Subvert Trust Controls #T1553.002 Code-Signing</T1553> 
+            </sub_techniques> 
+            </defense_impairment>
+            <behavior_classification classification="!OBFUSCATED" reason="PACKED_WITH_MPRESS"></behavior_classification> 
+            </mitre_signatures> 
+            <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/abc5921a6fe5e4951dd139edb90c8be057f880b35823fdd6260742ea8bd1a67f/behavior">
+            </info_source> 
+        </sample>
+        <sample id="4"> 
+        <sample_hash_type>SHA-256</sample_hash_type>
+        <sha256>15249d8fcd6c59755622790123259c8a06a0a10d8ce4de66e394609cef2abb2b</sha256> 
+        <threat_categories>!RANSOMWARE, !TROJAN.</threat_categories> 
+        <family_labels>!QILIN, !AGENDA, !RANSM.</family_labels> 
+        <mitre_signatures> 
+            <discovery> 
+                <T_ID>TA0007</T_ID> 
+                <sub_techniques> 
+                <T1518>Software Discovery #T1518.001 Security-Software Discovery</T1518> 
+            </sub_techniques> 
+            </discovery> 
+            <command_and_control> 
+                <T_ID>TA0011</T_ID> 
+                <sub_techniques> 
+                <T1090>Proxy</T1090> 
+            </sub_techniques> 
+            </command_and_control> 
+        </mitre_signatures>
+        <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/15249d8fcd6c59755622790123259c8a06a0a10d8ce4de66e394609cef2abb2b"></info_source> 
+        </sample> 
+    </hashes>
+</root>
