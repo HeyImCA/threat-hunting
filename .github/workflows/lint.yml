@@ -44,4 +44,4 @@ jobs:
 
             - name: Compile YARA Rules
               run: |
-                  find yara/ -name "*.yar" -exec yara -w {} /dev/null +
+                 find yara/ -name "*.yar" -exec yara -w {} /dev/null \;
