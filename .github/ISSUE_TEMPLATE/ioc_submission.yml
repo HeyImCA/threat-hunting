@@ -1,0 +1,76 @@
+name: Qilin / Agenda IoC & Campaign Lead Submission
+description: Submit verified SHA-256 hashes, mutexes, TTPs, or defanged .onion/C2 infrastructure tied to Qilin / Agenda
+title: "[Qilin IoC] <Stage / Family> - <Brief Description>"
+labels: ["ioc-submission", "qilin"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit verified defensive telemetry for the **Qilin / Agenda** campaign (`reconnaissance/qilin/`, `sigma/qilin/`, `yara/qilin/`).
+        **Strict Policy:** Do not upload live malware or post clickable malicious URLs.
+
+  - type: dropdown
+    id: campaign_stage
+    attributes:
+      label: Campaign Stage / Target Layer
+      description: Select where this indicator fits in the Qilin attack chain
+      options:
+        - "Stage 1–2: Windows PE Loaders (MPRESS / FRAGTOR / BLIHAN / ZUSY / MSPOSER)"
+        - "Stage 3: Discovery, AV/EDR Tampering, & Proxy Tunneling (Chisel / Plink / SOCKS)"
+        - "Stage 4: Windows Payload (QILINLOADER / EMBARGO)"
+        - "Stage 4: Linux / VMware ESXi ELF Encryptor"
+        - "Infrastructure: Defanged .onion / C2 / Staging Server"
+    validations:
+      required: true
+
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 Hash
+      description: 64-character SHA-256 hash (leave blank if submitting network-only infrastructure)
+      placeholder: "e.g., 6316417fcd979c39a4da672ba3521f62081ff4dfebb868ef65a1f2dff9a738ea"
+    validations:
+      required: false
+
+  - type: textarea
+    id: defanged_infra
+    attributes:
+      label: Defanged Infrastructure / Host Artifacts
+      description: Defanged .onion URLs, C2 IPs, mutexes (e.g., Global\RefreshRA_Mutex*), or staging paths
+      placeholder: |
+        - Defanged URL/IP: hxxp://example[.]onion
+        - Mutexes: Global\RefreshRA_Mutex
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: mitre_ttps
+    attributes:
+      label: Observed MITRE ATT&CK Techniques
+      description: Check all behaviors verified in sandbox or static analysis
+      options:
+        - label: "T1027.002 — Software Packing (MPRESS / obfuscation)"
+        - label: "T1055 — Process Injection"
+        - label: "T1553.002 — Subvert Trust Controls (Code-Signing abuse)"
+        - label: "T1574.002 — DLL Side-Loading"
+        - label: "T1569.002 — Service Execution"
+        - label: "T1518.001 / T1562.001 — Security Software Discovery & Tampering"
+        - label: "T1090 — Proxy Tunneling (Chisel / Plink / SOCKS)"
+        - label: "T1486 / T1489 — Data Encrypted for Impact / Service Stop (Windows & ESXi)"
+
+  - type: input
+    id: verification_url
+    attributes:
+      label: Public Verification Source (Required)
+      description: Direct link to VirusTotal, MalwareBazaar, ANY.RUN, or Hybrid Analysis report
+      placeholder: "https://virustotal.com..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Technical Context
+      description: Family labels, packer notes, or disassembly observations
+    validations:
+      required: false
