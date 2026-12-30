@@ -1,0 +1,49 @@
+title: Qilin Pre-Encryption Security Software Discovery and Tampering 
+id: 3c7b20e4-91a5-4f88-b612-7d904e2a11c3
+status: experimental 
+description: Detects security product enumeration and service termination patterns observed prior to Qilin/Agenda deployment.
+author: C 
+date: 2026/12/29 
+tags: 
+    - attack.discovery
+    - attack.defense_evasion
+    - attack.t1518.001
+    - attack.t1562.001
+logsource: 
+    category: process_creation
+    product: windows 
+detection: 
+    selection_enum: 
+        Image|endswith: 
+            - '\tasklist.exe'
+            - '\wmic.exe'
+            - '\sc.exe' 
+        CommandLine|contains: 
+            - 'WinDefend'
+            - 'Sense'
+            - 'CSFalcon'
+            - 'SentinelAgent'
+            - 'CbDefense' 
+            - 'Sophos'
+            - 'Veeam'
+      selection_kill: 
+          Image|endswith: 
+              - '\taskkill.exe' 
+              - '\net.exe'
+              - '\net1.exe'
+          CommandLine|contains: 
+              - '/f /im' 
+              - 'stop' 
+      selection_kill_targets:
+          CommandLine|contains: 
+              - 'defend'
+              - 'sense'
+              - 'veeam'
+              - 'sql'
+              - 'sophos'
+              - 'falcon'
+      condition: selection_enum or (selection_kill and selection_kill_targets) 
+falsepositives: 
+    - Legitimate administrative maintenance scripts stopping SQL or Veeam services. 
+level: high
+
