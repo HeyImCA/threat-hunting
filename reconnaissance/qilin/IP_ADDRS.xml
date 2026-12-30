@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<root> 
+    <IoCs>
+    <message>ALL IPS ARE DEFANGED HERE FOR SECURITY REASONS!</message> 
+        <ip id="1"> 
+        <ip_type>IPv4</ip_type> 
+        <IP>31[.]41[.]244[.]100</IP> 
+        <protocol>HTTPS</protocol> 
+        <role>C2 / Leak Infrastructure</role> 
+        <threat_group>Qilin</threat_group> 
+        <info_source type="osint" location="Behavior Sandbox + Memory Pattern Domains" url="https://www.virustotal.com/gui/file/ff28b54a9e43c802243de4025ef5be38a504867ae7327f14929e7d5f98736da8/behavior">
+        </info_source> 
+    </ip> 
+    </IoCs> 
+</root> 
