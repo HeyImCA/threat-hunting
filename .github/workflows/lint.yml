@@ -1,42 +1,47 @@
+---
 name: Validate Threat Hunting Rules
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
-  lint-and-validate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+    lint-and-validate:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v6
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+            - name: Set up Python
+              uses: actions/setup-python@v6
+              with:
+                  python-version: '3.12'
 
-      - name: Install Linters & Compilers
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libxml2-utils yara
-          pip install yamllint sigma-cli pysigma-backend-splunk
+            - name: Install Linters & Compilers
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libxml2-utils yara
+                  pip install yamllint sigma-cli pysigma-backend-splunk
 
-      - name: Validate XML IoC Schemas
-        run: |
-          find reconnaissance/ -name "*.xml" -exec xmllint --noout {} +
+            - name: Validate XML IoC Schemas
+              run: |
+                  find reconnaissance/ -name "*.xml" -exec xmllint --noout {} +
 
-      - name: Lint Sigma YAML Rules
-        run: |
-          yamllint -d "{extends: default, rules: {key-duplicates: enable, indentation: {spaces: 4}, line-length: disable}}" sigma/
+            - name: Lint Sigma YAML Rules
+              run: |
+                  yamllint -d "{extends: default, rules: {key-duplicates: enable, indentation: {spaces: 4}, line-length: disable}}" sigma/
 
-      - name: Validate & Compile Sigma Rules
-        run: |
-          sigma check sigma/
-          sigma convert --without-pipeline -t splunk sigma/ > /dev/null
+            - name: Validate & Compile Sigma Rules
+              run: |
+                  sigma check sigma/
+                  sigma convert --without-pipeline -t splunk sigma/ > /dev/null
 
-      - name: Compile YARA Rules
-        run: |
-          find yara/ -name "*.yar" -exec yara -w {} /dev/null +
+            - name: Compile YARA Rules
+              run: |
+                  find yara/ -name "*.yar" -exec yara -w {} /dev/null +
