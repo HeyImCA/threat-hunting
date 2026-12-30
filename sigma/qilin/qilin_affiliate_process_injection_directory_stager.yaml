@@ -1,38 +1,41 @@
+---
 title: Qilin Affiliate Loader Process Injection from Staging Directory
 id: 8f3a91c2-4d1e-4b78-9c2a-1e6b50a4d891
-status: experimental 
-description: Detects suspicious CreateRemoteThread / process injection originating from non-standard staging folders associated with BLIHAN/ZUSY/MSPOSER loaders.
-author: C 
+status: experimental
+description: >-
+    Detects suspicious CreateRemoteThread or process injection originating
+    from non-standard staging folders linked to BLIHAN/ZUSY/MSPOSER loaders.
+author: C
 date: 2026/12/29
-tags: 
-    - attack.privilege_escalation
-    - attack.defense_evasion
+tags:
+    - attack.privilege-escalation
+    - attack.defense-evasion
     - attack.t1055
     - attack.t1036
-logsource: 
+logsource:
     category: create_remote_thread
     product: windows
-detection:  
-    selection_source: 
-        SourceImage|contains: 
+detection:
+    selection_source:
+        SourceImage|contains:
             - '\AppData\Local\Temp\'
             - '\AppData\Roaming\'
             - '\Users\Public\'
             - 'C:\PerfLogs\'
             - 'C:\ProgramData\'
-    selection_target: 
-        TargetImage|endswith: 
-            - '\svchost.exe' 
+    selection_target:
+        TargetImage|endswith:
+            - '\svchost.exe'
             - '\explorer.exe'
             - '\WerFault.exe'
             - '\rundll32.exe'
             - '\regsvr32.exe'
-    filter_legitimate: 
-        SourceImage|startswith: 
+    filter_legitimate:
+        SourceImage|startswith:
             - 'C:\Program Files\'
             - 'C:\Program Files (x86)\'
-            - 'C:\Windows\System32\' 
+            - 'C:\Windows\System32\'
     condition: selection_source and selection_target and not filter_legitimate
-falsepositives: 
-    - Custom third-party updaters running out of AppData 
+falsepositives:
+    - Custom third-party updaters running out of AppData
 level: high
