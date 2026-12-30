@@ -50,7 +50,7 @@ yara -r yara/qilin/ /path/to/scan/
 ```
 
 ### Compiling Sigma Rules
-Convert the behavioral rules into your SIEM's native query language using [sigma-cli](https://github.com):
+Convert the behavioral rules into your SIEM's native query language using [sigma-cli](https://github.com/SigmaHQ/sigma-cli.git):
 ```bash
 sigma convert -t splunk sigma/qilin/
 ```
