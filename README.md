@@ -12,6 +12,7 @@ Open-source threat intelligence, behavioral detection rules (Sigma), static sign
 threat-hunting/
 ├── reconnaissance/
 │   └── qilin/
+│       ├── FILE_HASHES.xml   # Campaign sample hashes, mutexes, & MITRE ATT&CK mappings
 │       └── onions.xml        # Defanged Tor/onion infrastructure & campaign telemetry
 ├── sigma/
 │   └── qilin/                # Behavioral SIEM detection rules (Windows & ESXi)
@@ -37,7 +38,7 @@ threat-hunting/
 | `sigma/qilin/` | Sigma | Remote thread injection from staging directories | `T1055`, `T1036` |
 | `sigma/qilin/` | Sigma | Pre-encryption AV/EDR discovery & service termination | `T1518.001`, `T1562.001` |
 | `sigma/qilin/` | Sigma | Affiliate proxy tunneling (Chisel / Plink / SOCKS) | `T1090`, `T1090.001` |
-| `reconnaissance/qilin/` | XML | Defanged `.onion` infrastructure & sample hashes | `TA0042`, `TA0011` |
+| `reconnaissance/qilin/` | XML | Sample hashes (PE loaders, `QILINLOADER`/`EMBARGO`, ESXi ELF), runtime mutexes (`RefreshRA_Mutex*`), & defanged `.onion` infrastructure | `T1027.002`, `T1574.002`, `T1569.002`, `T1090`, `T1486` |
 
 ---
 
@@ -50,7 +51,7 @@ yara -r yara/qilin/ /path/to/scan/
 ```
 
 ### Compiling Sigma Rules
-Convert the behavioral rules into your SIEM's native query language using [sigma-cli](https://github.com/SigmaHQ/sigma-cli.git):
+Convert the behavioral rules into your SIEM's native query language using [sigma-cli](https://github.com/SigmaHQ/sigma-cli):
 ```bash
 sigma convert -t splunk sigma/qilin/
 ```
