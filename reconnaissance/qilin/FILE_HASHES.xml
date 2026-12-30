@@ -111,7 +111,85 @@
             </sub_techniques> 
             </command_and_control> 
         </mitre_signatures>
-        <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/15249d8fcd6c59755622790123259c8a06a0a10d8ce4de66e394609cef2abb2b"></info_source> 
+        <info_source type="osint" location="Detections + Behavior Sandbox" url="https://www.virustotal.com/gui/file/15249d8fcd6c59755622790123259c8a06a0a10d8ce4de66e394609cef2abb2b"></info_source>
         </sample> 
+        <sample id="5"> 
+        <sample_hash_type>SHA-256</sample_hash_type> 
+        <sha256>6316417fcd979c39a4da672ba3521f62081ff4dfebb868ef65a1f2dff9a738ea</sha256> 
+        <threat_categories>!RANSOMWARE, !TROJAN.</threat_categories> 
+        <family_labels>!QILIN, !EMBARGO, !QILINLOADER.</family_labels> 
+        <mitre_signatures> 
+            <execution> 
+                <T_ID>TA0002</T_ID> 
+                <sub_techniques> 
+                <T1059>Command and Scripting Interpreter</T1059>
+                <T1106>Native API</T1106> 
+                <T1129>Shared Modules</T1129> 
+                <T1569>System Services #T1569.002 Service-Execution.</T1569> 
+                <T1574>Hijack Execution Flow #T1574.002 DLL Side-Loading</T1574> 
+            </sub_techniques>
+            </execution>
+            <privilege_escalation>
+                <T_ID>TA0004</T_ID> 
+                <sub_techniques> 
+                <T1055>Process Injection</T1055> 
+            </sub_techniques>
+            </privilege_escalation>
+            <stealth>
+                <T_ID>TA0005</T_ID> 
+                <sub_techniques> 
+                <T1027>Obfuscated Files or Information #T1027.002 Software Packing</T1027>
+                <T1055>Process Injection</T1055> 
+                <T1070>Indicator Removal #T1070.004 File Deletion</T1070> 
+                <T1562>Impair Defenses #T1562.001 Disable or Modify Tools</T1562>
+                <T1574>Hijack Execution Flow #T1574.002 DLL Side-Loading</T1574> 
+            </sub_techniques>
+            </stealth>
+            <credential_access>
+                <T_ID>TA0006</T_ID> 
+                <sub_techniques> 
+                <T1056>Input Capture</T1056> 
+            </sub_techniques>
+            </credential_access>
+            <discovery> 
+                <T_ID>TA0007</T_ID>
+                <sub_techniques> 
+                <T1057>Process Discovery</T1057> 
+                <T1082>System Information Discovery</T1082> 
+                <T1083>File and Directory Discovery</T1083> 
+                <T1518>Software Discovery #T1518.001 Security Software Discovery</T1518>
+            </sub_techniques>
+            </discovery>
+            <collection>
+                <T_ID>TA0009</T_ID> 
+                <sub_techniques> 
+                <T1056>Input Capture</T1056> 
+                <T1560>Archive Collected Data</T1560> 
+            </sub_techniques>
+            </collection>
+            <command_and_control>
+                <T_ID>TA0011</T_ID> 
+                <sub_techniques>
+                <T1071>Application Layer Protocol</T1071>
+                <T1090>Proxy</T1090>
+            </sub_techniques> 
+            </command_and_control>
+            </mitre_signatures> 
+            <sigma_rules_triggered>3669afd2-9891-4534-a626-e5cf03810a61</sigma_rules_triggered> 
+            <mutexes id="1"> 
+                <mutex>Global\ADAP_WMI_ENTRY</mutex> 
+            </mutexes> 
+            <mutexes id="2"> 
+                <mutex>Global\RefreshRA_Mutex</mutex>
+            </mutexes>
+            <mutexes id="3">
+                <mutex>Global\RefreshRA_Mutex_Flag</mutex> 
+            </mutexes>
+            <mutexes id="4"> 
+                <mutex>Global\RefreshRA_Mutex_Lib</mutex> 
+            </mutexes> 
+            <info_source type="osint" location="Behavior Sandbox + Detections" url="https://www.virustotal.com/gui/file/6316417fcd979c39a4da672ba3521f62081ff4dfebb868ef65a1f2dff9a738ea/behavior">
+            </info_source> 
+        </sample>
     </hashes>
 </root>
