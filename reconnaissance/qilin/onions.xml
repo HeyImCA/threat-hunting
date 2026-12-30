@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<root> 
+    <onion_sites> 
+        <message>ALL SITES WILL BE DEFANGED FOR SECURITY PURPOSES!</message> 
+        <site id="1"> 
+        <url>ijzn3sicrcy7guixkzjkib4ukbiilwc3xhnmby4mcbccnsd7j2rekvqd[.]onion</url>
+        <info_source type="osint" location="Memory Pattern Domains + Memory Pattern Urls" url="https://www.virustotal.com/gui/file/61f7aa918b55238278a1666cb723df9e3639d229d1027611e02ae3808ede33ed/behavior">
+        </info_source>
+        </site> 
+        <site id="2"> 
+        <url>kbsqoivihgdmwczmxkbovk7ss2dcynitwhhfu5yw725dboqo5kthfaad[.]onion</url> 
+        <info_source type="osint" location="Memory Pattern Domains + Memory Pattern Urls" url="https://www.virustotal.com/gui/file/61f7aa918b55238278a1666cb723df9e3639d229d1027611e02ae3808ede33ed/behavior"> 
+        </info_source>
+        </site> 
+    </onion_sites>
+</root> 
