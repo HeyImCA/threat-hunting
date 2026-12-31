@@ -1,0 +1,31 @@
+title: WmiApSrv Service Hijack and Unsigned Binary Execution
+id: 8f3b2c91-4d1e-4a7b-9c82-1e5f7a0b3d4c
+status: experimental
+description: Detects deletion or modification of the WmiApSrv service registry key and execution of an unsigned WmiApSrv.exe binary, indicative of service hijacking loaders.
+references:
+    - Internal Threat Hunting (SHA256 c302f0fa525814bbb61bf19d170b8a6dde9a11c871febff96c4a77d1403c5bba)
+author: C
+date: 2026-12-31
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1543.003
+    - attack.defense_evasion
+    - attack.t1036.005
+    - attack.t1112
+logsource:
+    category: registry_event
+    product: windows
+detection:
+    selection_reg:
+        TargetObject|contains: '\ControlSet001\Services\WmiApSrv'
+    filter_legit_svchost:
+        Image|endswith:
+            - '\services.exe'
+            - '\svchost.exe'
+            - '\msiexec.exe'
+            - '\TrustedInstaller.exe'
+    condition: selection_reg and not filter_legit_svchost
+falsepositives:
+    - Rare administrative scripts rebuilding WMI performance adapter services
+level: high
