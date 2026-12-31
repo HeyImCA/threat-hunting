@@ -1,16 +1,17 @@
----
-title: Qilin / Agenda Pre-Encryption VMware ESXi Virtual Machine Termination
+title: Forced Virtual Machine Termination via Esxcli or Vim-Cmd
 id: 9a4e72b1-5c83-4d19-8f04-2b7c91e305a8
-status: experimental
+status: test
 description: >-
     Detects forced termination of running virtual machines via esxcli or
-    vim-cmd on Linux/ESXi hosts prior to Qilin/Agenda encryption.
+    vim-cmd on Linux and VMware ESXi hosts, a common pre-encryption step used
+    by ransomware operators to unlock virtual disk files.
+references:
+    - https://github.com/HeyImCA/threat-hunting
 author: C
-date: 2026/12/30
+date: 2026-12-30
 tags:
     - attack.impact
     - attack.t1489
-    - attack.t1486
 logsource:
     category: process_creation
     product: linux
@@ -28,7 +29,5 @@ detection:
             - 'vmsvc/power.shutdown'
     condition: selection_esxcli or selection_vimcmd
 falsepositives:
-    - >-
-      Authorized hypervisor administrators force-stopping unresponsive
-      virtual machines
+    - Authorized hypervisor administrators force-stopping unresponsive virtual machines
 level: high
